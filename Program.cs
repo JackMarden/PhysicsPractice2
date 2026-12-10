@@ -10,25 +10,25 @@ class Program
         HashMap map = new HashMap();
 
         // the 10 questions. 2 per bucket since 101-110 with % 5
-        map.Insert(new PhysicsProblem(101, "A car starts at x = 0 and drives at a constant 5 m/s. Where is it after 4 s?", "x = 20 m"));
-        map.Insert(new PhysicsProblem(102, "Car A drives at a constant 10 m/s. Car B starts from rest at the same spot and accelerates at 2 m/s^2. How long until B catches A?", "10 s (both are at 100 m)"));
-        map.Insert(new PhysicsProblem(103, "A car speeds up from 4 m/s to 20 m/s in 8 s. What is its acceleration?", "2 m/s^2"));
-        map.Insert(new PhysicsProblem(104, "A bike moving at 3 m/s accelerates at 2 m/s^2 for 5 s. How far does it go in that time?", "40 m"));
-        map.Insert(new PhysicsProblem(105, "A ball is thrown straight up at 19.6 m/s. What is its maximum height?", "19.6 m"));
-        map.Insert(new PhysicsProblem(106, "A ball is dropped from a window and caught 19.6 m below. How long does it fall and how fast is it going when caught?", "2 s, 19.6 m/s"));
-        map.Insert(new PhysicsProblem(107, "A ball rolls off a 4.9 m high ledge at 3 m/s horizontally. How far from the base does it land?", "3 m (it falls for 1 s)"));
-        map.Insert(new PhysicsProblem(108, "A ball is launched from the ground at 19.6 m/s at 30 degrees above horizontal. How long is it in the air and how far away does it land?", "2 s, about 33.9 m"));
-        map.Insert(new PhysicsProblem(109, "You throw a ball from the ground at 20 m/s at 53 degrees (sin 53 = 0.8, cos 53 = 0.6) toward a house with a flat roof that is 6 m high. The front edge of the roof is 12 m away and the back edge is 18 m away. How high off the ground is the ball when it passes over each edge, and does it clear the roof?", "11.1 m over the front edge (clears it by 5.1 m), about 13.0 m over the back edge, so yes it clears the roof"));
-        map.Insert(new PhysicsProblem(110, "An elevator starts from rest, accelerates at 2 m/s^2 for 2 s, moves at constant velocity for 5 s, then slows to rest in 2 s. How far does it travel in total?", "28 m (4 m + 20 m + 4 m)"));
+        map.Insert(new PhysicsProblem(101, "A car starts at x = 0 and drives at a constant 5 m/s. Where is it after 4 s?", "x = 20 m", "Easy", 60));
+        map.Insert(new PhysicsProblem(102, "Car A drives at a constant 10 m/s. Car B starts from rest at the same spot and accelerates at 2 m/s^2. How long until B catches A?", "10 s (both are at 100 m)", "Easy", 120));
+        map.Insert(new PhysicsProblem(103, "A car speeds up from 4 m/s to 20 m/s in 8 s. What is its acceleration?", "2 m/s^2", "Easy", 90));
+        map.Insert(new PhysicsProblem(104, "A bike moving at 3 m/s accelerates at 2 m/s^2 for 5 s. How far does it go in that time?", "40 m", "Medium", 120));
+        map.Insert(new PhysicsProblem(105, "A ball is thrown straight up at 19.6 m/s. What is its maximum height?", "19.6 m", "Medium", 150));
+        map.Insert(new PhysicsProblem(106, "A ball is dropped from a window and caught 19.6 m below. How long does it fall and how fast is it going when caught?", "2 s, 19.6 m/s", "Medium", 180));
+        map.Insert(new PhysicsProblem(107, "A ball rolls off a 4.9 m high ledge at 3 m/s horizontally. How far from the base does it land?", "3 m (it falls for 1 s)", "Medium", 180));
+        map.Insert(new PhysicsProblem(108, "A ball is launched from the ground at 19.6 m/s at 30 degrees above horizontal. How long is it in the air and how far away does it land?", "2 s, about 33.9 m", "Hard", 240));
+        map.Insert(new PhysicsProblem(109, "You throw a ball from the ground at 20 m/s at 53 degrees (sin 53 = 0.8, cos 53 = 0.6) toward a house with a flat roof that is 6 m high. The front edge of the roof is 12 m away and the back edge is 18 m away. How high off the ground is the ball when it passes over each edge, and does it clear the roof?", "11.1 m over the front edge (clears it by 5.1 m), about 13.0 m over the back edge, so yes it clears the roof", "Hard", 300));
+        map.Insert(new PhysicsProblem(110, "An elevator starts from rest, accelerates at 2 m/s^2 for 2 s, moves at constant velocity for 5 s, then slows to rest in 2 s. How far does it travel in total?", "28 m (4 m + 20 m + 4 m)", "Hard", 300));
 
         // 101 again on purpose, should get yelled at
-        map.Insert(new PhysicsProblem(101, "duplicate test", "test"));
+        map.Insert(new PhysicsProblem(101, "duplicate test", "test", "Easy", 60));
 
         // print them all back out with get to make sure nothing got lost
         for (int i = 101; i <= 110; i++)
         {
             PhysicsProblem p = map.Get(i);
-            Console.WriteLine(p.id + ": " + p.question + " -> " + p.answer);
+            Console.WriteLine(p.id + " [" + p.difficulty + ", " + p.expectedTime + " s]: " + p.question + " -> " + p.answer);
         }
 
         // 999 isn't a thing, should come back null

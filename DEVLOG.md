@@ -37,3 +37,12 @@ Finished the README. Added how to run it, how the hash
 map works, which IDs land in which bucket, the list of
 question topics, and what the output looks like. No code
 changes.
+
+# Project 2
+
+## Step 1
+Added difficulty and expectedTime (in seconds) to
+PhysicsProblem and to the constructor. Gave all 10
+questions a difficulty (Easy, Medium or Hard) and an
+expected time. The print loop shows them now. Ran it and
+all 10 still come back, duplicate and 999 tests still work.

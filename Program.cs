@@ -37,5 +37,33 @@ class Program
         {
             Console.WriteLine("No problem with ID 999");
         }
+
+        // pretend someone did all 10, this is how long each took in seconds
+        // (in order, so the first one is for 101)
+        int[] actualTimes = { 45, 150, 90, 90, 200, 170, 260, 180, 420, 310 };
+
+        Console.WriteLine("Actual time vs expected time");
+        for (int i = 101; i <= 110; i++)
+        {
+            PhysicsProblem p = map.Get(i);
+            p.actualTime = actualTimes[i - 101];
+
+            int diff = p.actualTime - p.expectedTime;
+            string result;
+            if (diff > 0)
+            {
+                result = diff + " s over";
+            }
+            else if (diff < 0)
+            {
+                result = (-diff) + " s under";
+            }
+            else
+            {
+                result = "right on time";
+            }
+
+            Console.WriteLine(p.id + ": expected " + p.expectedTime + " s, actual " + p.actualTime + " s, " + result);
+        }
     }
 }

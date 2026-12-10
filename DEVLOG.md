@@ -46,3 +46,11 @@ PhysicsProblem and to the constructor. Gave all 10
 questions a difficulty (Easy, Medium or Hard) and an
 expected time. The print loop shows them now. Ran it and
 all 10 still come back, duplicate and 999 tests still work.
+
+## Step 2
+Added actualTime to PhysicsProblem. Program.cs has an
+array of 10 hardcoded actual times and a loop that puts
+each one on its question with Get, then prints expected,
+actual and how many seconds over or under. Checked the
+differences by hand, got 5 over, 4 under and 1 right on
+time. Old tests still work.

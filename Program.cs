@@ -63,7 +63,23 @@ class Program
                 result = "right on time";
             }
 
-            Console.WriteLine(p.id + ": expected " + p.expectedTime + " s, actual " + p.actualTime + " s, " + result);
+            // need the (double) or int division just chops it to 0 or 1
+            double ratio = (double)p.actualTime / p.expectedTime;
+            string category;
+            if (ratio < 0.8)
+            {
+                category = "fast";
+            }
+            else if (ratio > 1.2)
+            {
+                category = "slow";
+            }
+            else
+            {
+                category = "normal";
+            }
+
+            Console.WriteLine(p.id + ": expected " + p.expectedTime + " s, actual " + p.actualTime + " s, " + result + " -> " + category);
         }
     }
 }

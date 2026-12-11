@@ -54,3 +54,11 @@ each one on its question with Get, then prints expected,
 actual and how many seconds over or under. Checked the
 differences by hand, got 5 over, 4 under and 1 right on
 time. Old tests still work.
+
+## Step 3
+Added fast, normal and slow. It divides actual time by
+expected time. Under 0.8 is fast, over 1.2 is slow and
+anything in between is normal. Checked the ratios by
+hand, got 3 fast, 3 normal and 4 slow. Also tried 96 and
+144 on a 120 s question to make sure exactly 0.8 and 1.2
+count as normal, then put the real times back.

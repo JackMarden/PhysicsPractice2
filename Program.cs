@@ -90,16 +90,35 @@ class Program
             ranked[i] = map.Get(101 + i);
         }
 
-        // insertion sort, biggest actual / expected goes first
+        // priority = how far over the expected time * weight
+        // easy counts the most since that's the basics
+        for (int i = 0; i < ranked.Length; i++)
+        {
+            PhysicsProblem p = ranked[i];
+
+            int weight = 1; // hard
+            if (p.difficulty == "Easy")
+            {
+                weight = 3;
+            }
+            else if (p.difficulty == "Medium")
+            {
+                weight = 2;
+            }
+
+            double ratio = (double)p.actualTime / p.expectedTime;
+            p.priority = Math.Max(0, ratio - 1) * weight;
+        }
+
+        // insertion sort, biggest priority goes first
         for (int i = 1; i < ranked.Length; i++)
         {
             PhysicsProblem current = ranked[i];
-            double currentRatio = (double)current.actualTime / current.expectedTime;
 
             // slide the smaller ones over to make room
             // (only < so ties stay in the order they were in)
             int j = i - 1;
-            while (j >= 0 && (double)ranked[j].actualTime / ranked[j].expectedTime < currentRatio)
+            while (j >= 0 && ranked[j].priority < current.priority)
             {
                 ranked[j + 1] = ranked[j];
                 j--;
@@ -108,11 +127,12 @@ class Program
         }
 
         Console.WriteLine();
-        Console.WriteLine("Practice again ranking (highest actual / expected first)");
+        Console.WriteLine("Practice again ranking (highest priority first)");
         for (int i = 0; i < ranked.Length; i++)
         {
-            double r = (double)ranked[i].actualTime / ranked[i].expectedTime;
-            Console.WriteLine((i + 1) + ". " + ranked[i].id + "  ratio " + r.ToString("0.00"));
+            PhysicsProblem p = ranked[i];
+            double ratio = (double)p.actualTime / p.expectedTime;
+            Console.WriteLine((i + 1) + ". " + p.id + " [" + p.difficulty + "]  ratio " + ratio.ToString("0.00") + ", priority " + p.priority.ToString("0.00"));
         }
     }
 }

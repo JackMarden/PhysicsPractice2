@@ -1,6 +1,6 @@
 # Physics Practice 2
 
-A small C# console app that stores 10 physics practice questions in a hash map I wrote myself (no Dictionary). This is my second project and it builds on the first one. Each question now has a difficulty and an expected time, the program compares how long someone actually took to the expected time, and it uses insertion sort to rank which questions they should practice again.
+A small C# console app that stores 10 physics practice questions in a hash map I wrote myself (no Dictionary). This is my second project and it builds on the first one. Each question now has a difficulty and an expected time, the program compares how long someone actually took to the expected time, gives each question a priority score based on the time and difficulty, and uses insertion sort to rank which ones they should practice again.
 
 The idea is that this could later turn into a physics practice website where the problems get harder as you go.
 
@@ -63,14 +63,31 @@ For each question the program divides the actual time by the expected time.
 
 So 45 s on a 60 s question is 0.75, which is fast. With the test data there are 3 fast, 3 normal and 4 slow.
 
+## Practice priority
+
+Just being slow isn't the whole story. Struggling with an easy question is worse than struggling with a hard one, since the easy ones are the basics. So each question gets a priority score:
+
+```
+Ratio = actualTime / expectedTime
+Priority = max(0, Ratio - 1) * Weight
+```
+
+| Difficulty | Weight |
+|---|---|
+| Easy | 3 |
+| Medium | 2 |
+| Hard | 1 |
+
+If someone finished on time or early the priority is 0. For example 102 is Easy and took 150 s instead of 120 s, so the ratio is 1.25 and the priority is 0.25 * 3 = 0.75. 109 is Hard with a higher ratio of 1.40, but it only gets 0.40 * 1 = 0.40, so 102 ranks above it.
+
 ## Insertion sort ranking
 
-To recommend what to practice again, the program copies the 10 questions out of the hash map into an array and sorts them by actual time divided by expected time, highest first. The ones at the top took the longest compared to what was expected.
+To recommend what to practice again, the program copies the 10 questions out of the hash map into an array and sorts them by priority, highest first.
 
 - The sort is insertion sort written by hand with loops, no built in sort or LINQ.
-- It takes one question at a time and slides the ones with a smaller ratio over until it finds the right spot.
-- Questions with the same ratio stay in the order they started in (101, 104 and 108 are all 0.75 and stay in ID order).
-- The hash map itself isn't changed, only the array is sorted.
+- It takes one question at a time and slides the ones with a smaller priority over until it finds the right spot.
+- Questions with the same priority stay in the order they started in (101, 103, 104, 106 and 108 are all 0 and stay in ID order).
+- The order inside the hash map doesn't change, only the array is sorted.
 
 ## Time complexity
 
@@ -80,6 +97,11 @@ Hash map:
 - Both are O(n) in the worst case because they have to walk down the linked list.
 - There are only 5 fixed buckets, so the lists keep getting longer as more questions are added.
 - Space complexity is O(n), one node per question.
+
+Priority scores:
+
+- O(n) time, it goes through the questions once and does a little math on each.
+- O(n) space, one extra number per question.
 
 Insertion sort:
 
@@ -94,7 +116,8 @@ Insertion sort:
 3. Gets every ID from 101 to 110 and prints the difficulty, expected time, question and answer.
 4. Tries to get ID 999, which doesn't exist.
 5. Puts an actual time on each question and prints how far over or under it was, and fast, normal or slow.
-6. Sorts the questions with insertion sort and prints the ranking.
+6. Gives each question a priority score from its ratio and difficulty.
+7. Sorts the questions by priority with insertion sort and prints the ranking.
 
 The output looks like this (some lines cut out here):
 
@@ -114,23 +137,23 @@ Actual time vs expected time
 ...
 110: expected 300 s, actual 310 s, 10 s over -> normal
 
-Practice again ranking (highest actual / expected first)
-1. 107  ratio 1.44
-2. 109  ratio 1.40
-3. 105  ratio 1.33
-4. 102  ratio 1.25
-5. 110  ratio 1.03
-6. 103  ratio 1.00
-7. 106  ratio 0.94
-8. 101  ratio 0.75
-9. 104  ratio 0.75
-10. 108  ratio 0.75
+Practice again ranking (highest priority first)
+1. 107 [Medium]  ratio 1.44, priority 0.89
+2. 102 [Easy]  ratio 1.25, priority 0.75
+3. 105 [Medium]  ratio 1.33, priority 0.67
+4. 109 [Hard]  ratio 1.40, priority 0.40
+5. 110 [Hard]  ratio 1.03, priority 0.03
+6. 101 [Easy]  ratio 0.75, priority 0.00
+7. 103 [Easy]  ratio 1.00, priority 0.00
+8. 104 [Medium]  ratio 0.75, priority 0.00
+9. 106 [Medium]  ratio 0.94, priority 0.00
+10. 108 [Hard]  ratio 0.75, priority 0.00
 ```
 
 ## Files
 
-- `Program.cs` - the questions, the tests, the time comparison and the insertion sort
+- `Program.cs` - the questions, the tests, the time comparison, the priority scores and the insertion sort
 - `HashMap.cs` - the hash map and the Node class for the linked lists (same as the first project)
-- `PhysicsProblem.cs` - holds an id, question, answer, difficulty, expected time and actual time
+- `PhysicsProblem.cs` - holds an id, question, answer, difficulty, expected time, actual time and priority
 - `PhysicsPractice.csproj` - project file
 - `DEVLOG.md` - notes on what I did in each step, for both projects

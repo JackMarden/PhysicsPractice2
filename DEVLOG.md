@@ -91,3 +91,15 @@ expected and actual times to the question table, how
 fast, normal and slow are decided, how the insertion sort
 ranking works, its time complexity, and the new output.
 No code changes.
+
+## Step 7
+Got feedback that insertion sort alone was too simple, so
+I'm expanding it. Added a priority score, which is
+max(0, ratio - 1) times a weight (Easy 3, Medium 2,
+Hard 1). Messing up the basics counts more. The insertion
+sort uses priority now instead of just the ratio. Top 5
+are 107, 102, 105, 109, 110 and the other 5 are all 0.
+102 moved above 109 because it's Easy. Checked the scores
+separately and tried all equal ratios, everyone under
+time, and only hard ones over, all ranked right and ties
+stayed in ID order. Next is knapsack.

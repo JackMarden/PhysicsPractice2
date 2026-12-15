@@ -62,3 +62,14 @@ anything in between is normal. Checked the ratios by
 hand, got 3 fast, 3 normal and 4 slow. Also tried 96 and
 144 on a 120 s question to make sure exactly 0.8 and 1.2
 count as normal, then put the real times back.
+
+## Step 4
+Added insertion sort to rank the questions by actual
+time divided by expected time, highest first. It copies
+the 10 questions into an array with Get and sorts that,
+so the hash map isn't changed. Result was 107, 109, 105,
+102, 110, 103, 106, 101, 104, 108, which matches the
+ratios by hand. 101, 104 and 108 are all 0.75 and they
+stayed in ID order. Also tried all equal ratios, ratios
+in backwards order, and a tie at 1.25, all sorted right.
+Then put the real times back.

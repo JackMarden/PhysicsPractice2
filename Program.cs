@@ -81,5 +81,36 @@ class Program
 
             Console.WriteLine(p.id + ": expected " + p.expectedTime + " s, actual " + p.actualTime + " s, " + result + " -> " + category);
         }
+
+        // put the 10 questions in a normal array so there's something to sort
+        PhysicsProblem[] ranked = new PhysicsProblem[10];
+        for (int i = 0; i < 10; i++)
+        {
+            ranked[i] = map.Get(101 + i);
+        }
+
+        // insertion sort, biggest actual / expected goes first
+        for (int i = 1; i < ranked.Length; i++)
+        {
+            PhysicsProblem current = ranked[i];
+            double currentRatio = (double)current.actualTime / current.expectedTime;
+
+            // slide the smaller ones over to make room
+            // (only < so ties stay in the order they were in)
+            int j = i - 1;
+            while (j >= 0 && (double)ranked[j].actualTime / ranked[j].expectedTime < currentRatio)
+            {
+                ranked[j + 1] = ranked[j];
+                j--;
+            }
+            ranked[j + 1] = current;
+        }
+
+        Console.WriteLine("Practice again ranking (highest actual / expected first)");
+        for (int i = 0; i < ranked.Length; i++)
+        {
+            double r = (double)ranked[i].actualTime / ranked[i].expectedTime;
+            Console.WriteLine((i + 1) + ". " + ranked[i].id + "  ratio " + r.ToString("0.00"));
+        }
     }
 }

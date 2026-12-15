@@ -42,6 +42,7 @@ class Program
         // (in order, so the first one is for 101)
         int[] actualTimes = { 45, 150, 90, 90, 200, 170, 260, 180, 420, 310 };
 
+        Console.WriteLine();
         Console.WriteLine("Actual time vs expected time");
         for (int i = 101; i <= 110; i++)
         {
@@ -106,6 +107,7 @@ class Program
             ranked[j + 1] = current;
         }
 
+        Console.WriteLine();
         Console.WriteLine("Practice again ranking (highest actual / expected first)");
         for (int i = 0; i < ranked.Length; i++)
         {

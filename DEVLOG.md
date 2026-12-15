@@ -73,3 +73,21 @@ ratios by hand. 101, 104 and 108 are all 0.75 and they
 stayed in ID order. Also tried all equal ratios, ratios
 in backwards order, and a tie at 1.25, all sorted right.
 Then put the real times back.
+
+## Step 5
+Final testing. Ran it with dotnet run and checked the
+whole output. All 10 questions come back with difficulty
+and expected time, duplicate 101 is rejected and the
+original stays, 999 returns null. The over and under
+numbers and the fast, normal, slow labels are right
+(3 fast, 3 normal, 4 slow) and the ranking matches the
+ratios. No bugs found. Only change was adding a blank
+line before the comparison and ranking parts so the
+output is easier to read.
+
+## Step 6
+Updated the README for project 2. Added the difficulty,
+expected and actual times to the question table, how
+fast, normal and slow are decided, how the insertion sort
+ranking works, its time complexity, and the new output.
+No code changes.

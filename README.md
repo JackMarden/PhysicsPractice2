@@ -1,6 +1,13 @@
 # Physics Practice 2
 
-A small C# console app that stores 10 physics practice questions in a hash map I wrote myself (no Dictionary). This is my second project and it builds on the first one. Each question now has a difficulty and an expected time, the program compares how long someone actually took to the expected time, gives each question a priority score based on the time and difficulty, uses insertion sort to rank which ones they should practice again, and uses dynamic programming (0/1 knapsack) to pick the best ones for a 5 minute practice session.
+A small C# console app that stores 10 physics practice questions in a hash map I wrote myself (no Dictionary). This is my second project and it builds on the first one.
+
+Each question now has a difficulty and an expected time. The program:
+
+- compares how long someone actually took to the expected time
+- gives each question a priority score based on the time and difficulty
+- uses insertion sort to rank which ones they should practice again
+- uses dynamic programming (0/1 knapsack) to pick the best ones for a 5 minute practice session
 
 The idea is that this could later turn into a physics practice website where the problems get harder as you go.
 
@@ -97,7 +104,7 @@ The ranking says what's most important, but it doesn't say what fits in one sitt
 - Each question is either taken once or skipped.
 - `best[i, t]` is the most priority you can get using only the first `i` questions in `t` seconds. Each spot is the better one of skipping question `i` or taking it.
 - To find which questions were picked it goes backwards through the table. If the score changed from the row above, that question was taken.
-- If two sets have the same total priority it picks the one that takes less time.
+- If two sets tie on total priority it just keeps one of them, not always the shorter one. There are no ties like that for 300 s with the test data.
 - Questions with a priority of 0 never get picked since they don't add anything.
 
 With the test data it picks 107 and 102, which is 300 s and a total priority of 1.64.
@@ -128,7 +135,7 @@ Knapsack (n is the number of questions, B is the budget in seconds):
 
 - O(n * B) time to fill in the table. Here that's 10 * 300, so about 3000 steps.
 - O(n * B) space for the 2D array.
-- Going backwards to find the picked questions is only O(n + B).
+- Going backwards to find the picked questions is only O(n).
 - Trying every combination would be O(2^n), which gets bad fast with more questions.
 
 ## What the program does

@@ -109,8 +109,11 @@ Added 0/1 knapsack to pick the best questions for a 300 s
 session. Cost is expected time, value is priority. It
 fills a 2D array and then goes backwards to see which
 ones got picked. It picked 107 and 102, 300 s and 1.64
-total. If two sets tie it takes the shorter one, and
-priority 0 questions never get picked. Tested different
-budgets (270 s gives 102 and 105) and compared it to
-trying every combination on 400 random data sets in a
-temp copy, all matched.
+total. Priority 0 questions never get picked. Tested
+different budgets (270 s gives 102 and 105) and compared
+it to trying every combination on 400 random data sets in
+a temp copy, the total priority matched every time.
+
+## Step 9
+Took out the tie-break lines, the result on my data is
+the same without them. Cleaned up the README.

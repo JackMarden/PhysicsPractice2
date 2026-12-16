@@ -103,3 +103,14 @@ are 107, 102, 105, 109, 110 and the other 5 are all 0.
 separately and tried all equal ratios, everyone under
 time, and only hard ones over, all ranked right and ties
 stayed in ID order. Next is knapsack.
+
+## Step 8
+Added 0/1 knapsack to pick the best questions for a 300 s
+session. Cost is expected time, value is priority. It
+fills a 2D array and then goes backwards to see which
+ones got picked. It picked 107 and 102, 300 s and 1.64
+total. If two sets tie it takes the shorter one, and
+priority 0 questions never get picked. Tested different
+budgets (270 s gives 102 and 105) and compared it to
+trying every combination on 400 random data sets in a
+temp copy, all matched.

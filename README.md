@@ -1,6 +1,6 @@
 # Physics Practice 2
 
-A small C# console app that stores 10 physics practice questions in a hash map I wrote myself (no Dictionary). This is my second project and it builds on the first one. Each question now has a difficulty and an expected time, the program compares how long someone actually took to the expected time, gives each question a priority score based on the time and difficulty, and uses insertion sort to rank which ones they should practice again.
+A small C# console app that stores 10 physics practice questions in a hash map I wrote myself (no Dictionary). This is my second project and it builds on the first one. Each question now has a difficulty and an expected time, the program compares how long someone actually took to the expected time, gives each question a priority score based on the time and difficulty, uses insertion sort to rank which ones they should practice again, and uses dynamic programming (0/1 knapsack) to pick the best ones for a 5 minute practice session.
 
 The idea is that this could later turn into a physics practice website where the problems get harder as you go.
 
@@ -89,6 +89,21 @@ To recommend what to practice again, the program copies the 10 questions out of 
 - Questions with the same priority stay in the order they started in (101, 103, 104, 106 and 108 are all 0 and stay in ID order).
 - The order inside the hash map doesn't change, only the array is sorted.
 
+## Knapsack practice session
+
+The ranking says what's most important, but it doesn't say what fits in one sitting. So the program picks the best set of questions for a 5 minute (300 s) session using 0/1 knapsack with dynamic programming.
+
+- The cost of a question is its expected time and the value is its priority.
+- Each question is either taken once or skipped.
+- `best[i, t]` is the most priority you can get using only the first `i` questions in `t` seconds. Each spot is the better one of skipping question `i` or taking it.
+- To find which questions were picked it goes backwards through the table. If the score changed from the row above, that question was taken.
+- If two sets have the same total priority it picks the one that takes less time.
+- Questions with a priority of 0 never get picked since they don't add anything.
+
+With the test data it picks 107 and 102, which is 300 s and a total priority of 1.64.
+
+Just taking the top of the ranking doesn't always work. If the session was 270 s, taking 107 first leaves 90 s and nothing else useful fits, so that's 0.89. The knapsack picks 102 and 105 instead, which is 1.42.
+
 ## Time complexity
 
 Hash map:
@@ -109,6 +124,13 @@ Insertion sort:
 - O(n^2) in the worst case, when it's in backwards order and everything has to slide over.
 - It sorts inside the array so it only needs O(1) extra space, plus the O(n) array the questions get copied into.
 
+Knapsack (n is the number of questions, B is the budget in seconds):
+
+- O(n * B) time to fill in the table. Here that's 10 * 300, so about 3000 steps.
+- O(n * B) space for the 2D array.
+- Going backwards to find the picked questions is only O(n + B).
+- Trying every combination would be O(2^n), which gets bad fast with more questions.
+
 ## What the program does
 
 1. Inserts the 10 questions.
@@ -118,6 +140,7 @@ Insertion sort:
 5. Puts an actual time on each question and prints how far over or under it was, and fast, normal or slow.
 6. Gives each question a priority score from its ratio and difficulty.
 7. Sorts the questions by priority with insertion sort and prints the ranking.
+8. Picks the best set of questions for a 300 s session with knapsack and prints it.
 
 The output looks like this (some lines cut out here):
 
@@ -148,11 +171,16 @@ Practice again ranking (highest priority first)
 8. 104 [Medium]  ratio 0.75, priority 0.00
 9. 106 [Medium]  ratio 0.94, priority 0.00
 10. 108 [Hard]  ratio 0.75, priority 0.00
+
+Recommended practice session (300 s max)
+107 [Medium]  180 s, priority 0.89
+102 [Easy]  120 s, priority 0.75
+Total time: 300 s, total priority: 1.64
 ```
 
 ## Files
 
-- `Program.cs` - the questions, the tests, the time comparison, the priority scores and the insertion sort
+- `Program.cs` - the questions, the tests, the time comparison, the priority scores, the insertion sort and the knapsack
 - `HashMap.cs` - the hash map and the Node class for the linked lists (same as the first project)
 - `PhysicsProblem.cs` - holds an id, question, answer, difficulty, expected time, actual time and priority
 - `PhysicsPractice.csproj` - project file

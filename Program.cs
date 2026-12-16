@@ -134,5 +134,60 @@ class Program
             double ratio = (double)p.actualTime / p.expectedTime;
             Console.WriteLine((i + 1) + ". " + p.id + " [" + p.difficulty + "]  ratio " + ratio.ToString("0.00") + ", priority " + p.priority.ToString("0.00"));
         }
+
+        // knapsack: which questions are worth the most in one 5 min session
+        // cost = expected time, value = priority
+        int budget = 300;
+        int n = ranked.Length;
+
+        // best[i, t] = most priority using only the first i questions in t seconds
+        // row 0 is all 0 already since there's no questions yet
+        double[,] best = new double[n + 1, budget + 1];
+        for (int i = 1; i <= n; i++)
+        {
+            PhysicsProblem p = ranked[i - 1];
+            for (int t = 0; t <= budget; t++)
+            {
+                // skip it
+                best[i, t] = best[i - 1, t];
+
+                // or take it if it fits and it's actually better
+                // (priority 0 is never better so those never get picked)
+                if (p.expectedTime <= t && best[i - 1, t - p.expectedTime] + p.priority > best[i, t])
+                {
+                    best[i, t] = best[i - 1, t - p.expectedTime] + p.priority;
+                }
+            }
+        }
+
+        
+        int timeLeft = budget;
+        
+        // go backwards, if the score changed from the row above then we took that one
+        bool[] picked = new bool[n];
+        for (int i = n; i >= 1; i--)
+        {
+            if (best[i, timeLeft] != best[i - 1, timeLeft])
+            {
+                picked[i - 1] = true;
+                timeLeft -= ranked[i - 1].expectedTime;
+            }
+        }
+
+        Console.WriteLine();
+        Console.WriteLine("Recommended practice session (" + budget + " s max)");
+        int totalTime = 0;
+        double totalPriority = 0;
+        for (int i = 0; i < n; i++)
+        {
+            if (picked[i])
+            {
+                PhysicsProblem p = ranked[i];
+                Console.WriteLine(p.id + " [" + p.difficulty + "]  " + p.expectedTime + " s, priority " + p.priority.ToString("0.00"));
+                totalTime += p.expectedTime;
+                totalPriority += p.priority;
+            }
+        }
+        Console.WriteLine("Total time: " + totalTime + " s, total priority: " + totalPriority.ToString("0.00"));
     }
 }
